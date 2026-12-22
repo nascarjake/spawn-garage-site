@@ -160,16 +160,16 @@ const groups=[
 let number=0;
 const lessons=groups.flatMap(group=>group.lessons.map(([title,duration,hash,keywords])=>({id:String(++number).padStart(2,'0'),title,duration,url:'https://www.spawn.co/cdn/value.'+hash+'.mp4',keywords,group})));
 const $=s=>document.querySelector(s);
-const consoleEl=$('#tv-console'), video=$('#tv-player'), search=$('#tv-search'), results=$('#tv-results'), categories=$('#tv-categories'), clear=$('#tv-clear');
+const consoleEl=$('#tv-console'),video=$('#tv-player'),search=$('#tv-search'),results=$('#tv-results'),categories=$('#tv-categories'),clear=$('#tv-clear'),menu=$('#tv-menu'),watch=$('#tv-watch'),remote=$('#tv-remote'),searchPanel=$('#tv-search-panel'),searchToggle=$('#tv-search-toggle'),playOverlay=$('#tv-play'),back=$('#tv-back');
 if(!consoleEl||!video||!search)return;
-const captionFiles=new Set(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"]); // Audio-transcribed, text-reviewed WebVTT captions.
-let selected=lessons[0], activeGroup=selected.group.id, lastHash=location.hash;
-const anchor=id=>'#garage-tv-'+id, normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const captionFiles=new Set(["01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19","20"]);
+let selected=lessons[0],activeGroup=selected.group.id,lastHash=location.hash,mode='menu',loadGeneration=0;
+const anchor=id=>'#garage-tv-'+id,normalize=s=>s.toLowerCase().normalize('NFKD').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const make=(tag,cls,content)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(content!==undefined)el.textContent=content;return el;};
 const query=()=>normalize(search.value).split(' ').filter(Boolean);
 function matches(lesson,terms){const text=normalize([lesson.title,lesson.keywords,lesson.group.name].join(' '));return terms.every(term=>text.includes(term));}
 function render(){
- const terms=query(), searching=terms.length>0;
+ const terms=query(),searching=terms.length>0;
  [...categories.children].forEach(button=>button.setAttribute('aria-pressed',String(!searching&&button.dataset.category===activeGroup)));
  clear.hidden=!search.value;
  results.replaceChildren();
@@ -177,76 +177,87 @@ function render(){
  if(searching)results.append(make('p','tv-match-count',found.length+' '+(found.length===1?'lesson':'lessons')+' found'));
  if(!found.length){results.append(make('p','tv-empty','No matching lesson. Try “paint”, “download link” or “radio”.'));return;}
  groups.forEach(group=>{
-  const list=found.filter(lesson=>lesson.group===group);
-  if(!list.length)return;
+  const list=found.filter(lesson=>lesson.group===group);if(!list.length)return;
   const section=make('section','tv-group');section.dataset.category=group.id;
-  section.append(make('h4',null,group.name));
+  if(searching)section.append(make('h4',null,group.name));
   const ol=make('ol');
   list.forEach(lesson=>{
-   const li=make('li'), link=make('a','tv-question');
-   link.href=anchor(lesson.id);link.dataset.lesson=lesson.id;
+   const li=make('li'),link=make('a','tv-question');link.href=anchor(lesson.id);link.dataset.lesson=lesson.id;
    if(lesson.id===selected.id)link.setAttribute('aria-current','true');
-   link.append(make('span','tv-number',lesson.id),make('span','tv-question-title',lesson.title),make('span','tv-duration',lesson.duration));
-   link.addEventListener('click',event=>{
-    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
-    event.preventDefault();choose(lesson,{push:true,focus:true});
-   });li.append(link);ol.append(li);
+   const icon=make('span','tv-play-icon','▶');icon.setAttribute('aria-hidden','true');
+   link.append(icon,make('span','tv-question-title',lesson.title),make('span','tv-duration',lesson.duration));
+   link.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;event.preventDefault();choose(lesson,{push:true,play:true,focus:true});});
+   li.append(link);ol.append(li);
   });section.append(ol);results.append(section);
  });
 }
-function choose(lesson,{push=false,scroll=false,focus=false,initial=false}={}){
- const changed=selected.id!==lesson.id;
- selected=lesson;activeGroup=lesson.group.id;search.value='';
- if(push&&location.hash!==anchor(lesson.id)){history.pushState({garageTv:lesson.id},'',anchor(lesson.id));lastHash=location.hash;}
- consoleEl.dataset.category=activeGroup;
- $('#tv-channel').textContent=String(groups.indexOf(lesson.group)+1).padStart(2,'0')+' / '+lesson.group.name.toUpperCase();
+function setHash(hash){if(location.hash!==hash)history.pushState({garageTv:hash},'',hash);lastHash=location.hash;}
+function setSearch(open){searchPanel.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));if(!open){search.value='';render();}}
+function showMenu({push=false,focus=false,scroll=false}={}){
+ ++loadGeneration;mode='menu';video.pause();video.removeAttribute('src');video.replaceChildren();video.load();watch.hidden=true;remote.hidden=true;menu.hidden=false;
+ consoleEl.dataset.mode='menu';consoleEl.dataset.category=activeGroup;
+ if(push)setHash('#garage-tv');
+ setSearch(false);render();
+ if(focus)results.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+ if(scroll)$('#garage-tv').scrollIntoView({block:'start'});
+}
+function startPlayback(){
+ if(mode!=='watch')return;
+ const generation=loadGeneration;
+ playOverlay.hidden=true;
+ const pending=video.play();if(pending)pending.catch(()=>{if(mode==='watch'&&generation===loadGeneration)playOverlay.hidden=false;});
+}
+function choose(lesson,{push=false,scroll=false,focus=false,play=false}={}){
+ ++loadGeneration;mode='watch';selected=lesson;activeGroup=lesson.group.id;
+ video.pause();menu.hidden=true;watch.hidden=false;remote.hidden=false;
+ consoleEl.dataset.mode='watch';consoleEl.dataset.category=activeGroup;
+ if(push)setHash(anchor(lesson.id));
  $('#tv-meta').textContent=lesson.id+' / '+lesson.group.name+' · '+lesson.duration;
  $('#tv-title').textContent=lesson.title;video.setAttribute('aria-label',lesson.title);
  $('#tv-open').href=lesson.url;
  $('#tv-destination').textContent=lesson.group.label+' ↗';$('#tv-destination').href=lesson.group.link;
  $('#tv-status').textContent='';
  $('#tv-caption-status').textContent=captionFiles.has(lesson.id)?'English captions · transcribed from narration and text-checked.':'Reviewed captions are not yet available for this lesson.';
- if(changed||initial){
-  video.pause();$('#tv-error').hidden=true;
-  video.replaceChildren();
-  if(captionFiles.has(lesson.id)){
-   const track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English (transcribed)';track.src='assets/captions/'+lesson.id+'.vtt'+(lesson.id==='04'?'?v=workshop':'');video.append(track);
-  }
-  video.poster="assets/lessons/"+lesson.id+".jpg"+(lesson.id==='04'?'?v=workshop':'');video.src=lesson.url;video.load();
+ $('#tv-error').hidden=true;playOverlay.hidden=false;video.replaceChildren();
+ if(captionFiles.has(lesson.id)){
+  const track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English (transcribed)';track.src='assets/captions/'+lesson.id+'.vtt'+(lesson.id==='04'?'?v=workshop':'');video.append(track);
  }
- render();
- if(focus)results.querySelector('[aria-current=true]')?.focus({preventScroll:true});
+ video.poster="assets/lessons/"+lesson.id+".jpg"+(lesson.id==='04'?'?v=workshop':'');video.preload='metadata';video.src=lesson.url;video.load();
+ if(play)startPlayback();
  if(scroll)$('#garage-tv').scrollIntoView({block:'start'});
+ if(focus)back.focus({preventScroll:true});
 }
-groups.forEach((group,i)=>{
- const button=make('button','tv-category');button.type='button';button.dataset.category=group.id;
- button.append(make('span',null,String(i+1).padStart(2,'0')),document.createTextNode(group.short));
- button.addEventListener('click',()=>choose(selected.group===group?selected:lessons.find(l=>l.group===group),{push:true}));
+groups.forEach(group=>{
+ const button=make('button','tv-category',group.short);button.type='button';button.dataset.category=group.id;
+ button.addEventListener('click',()=>{activeGroup=group.id;consoleEl.dataset.category=activeGroup;search.value='';render();});
  categories.append(button);
 });
+searchToggle.addEventListener('click',()=>{const open=searchPanel.hidden;setSearch(open);if(open)search.focus();});
 search.addEventListener('input',render);
 clear.addEventListener('click',()=>{search.value='';render();search.focus();});
+back.addEventListener('click',()=>showMenu({push:true,focus:true}));
+playOverlay.addEventListener('click',startPlayback);
 function onLocation(initial=false){
  const match=location.hash.match(/^#garage-tv-(\d{2})$/);
  const lesson=match&&lessons.find(l=>l.id===match[1]);
- if(lesson)choose(lesson,{scroll:true,initial});
- else if(initial||location.hash==='#garage-tv'||!location.hash)choose(lessons[0],{initial});
+ if(lesson)choose(lesson,{scroll:true});
+ else if(mode==='watch'||initial||location.hash==='#garage-tv'||!location.hash)showMenu();
  lastHash=location.hash;
 }
 window.addEventListener('popstate',()=>{if(location.hash!==lastHash)onLocation();});
 window.addEventListener('hashchange',()=>{if(location.hash!==lastHash)onLocation();});
 document.addEventListener('click',event=>{
- const link=event.target.closest('a[href^="#garage-tv-"]');
- if(!link||link.dataset.lesson||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
+ const link=event.target.closest('a[href^="#garage-tv-"]');if(!link||link.dataset.lesson||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
  const lesson=lessons.find(l=>anchor(l.id)===link.getAttribute('href'));if(!lesson)return;
- event.preventDefault();choose(lesson,{push:true,scroll:true});
+ event.preventDefault();choose(lesson,{push:true,scroll:true,play:true,focus:true});
 });
 $('#tv-share').addEventListener('click',async()=>{
  const url=new URL(location.href);url.hash=anchor(selected.id);
  try{await navigator.clipboard.writeText(url.href);$('#tv-status').textContent='Lesson link copied.';}
  catch{const a=make('a',null,'Copy this lesson URL');a.href=url.href;$('#tv-status').replaceChildren(a);}
 });
-video.addEventListener('play',()=>$('#tour')?.pause());
-video.addEventListener('error',()=>{$('#tv-error').hidden=false;});
+video.addEventListener('play',()=>{playOverlay.hidden=true;$('#tour')?.pause();});
+video.addEventListener('ended',()=>{if(mode==='watch')playOverlay.hidden=false;});
+video.addEventListener('error',()=>{if(mode==='watch'){$('#tv-error').hidden=false;playOverlay.hidden=true;}});
 onLocation(true);
 })();

@@ -1,18 +1,26 @@
 (() => {
- const film=document.querySelector('#tour'), toggle=document.querySelector('#tour-toggle'),label=document.querySelector('#media-label'), cover=document.querySelector('.cover');
- if(!film||!toggle||!label||!cover)return;
- toggle.setAttribute('role','button');
- toggle.setAttribute('aria-controls','tour');
- toggle.setAttribute('aria-expanded','false');
- toggle.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();toggle.click()}});
- function showFilm(show){
-   film.hidden=!show;cover.hidden=show;
-   toggle.textContent=show?'Back to preview':'Watch the trailer';
-   toggle.setAttribute('aria-expanded',String(show));
-   label.textContent=show?'Spawn 7 gameplay trailer':'Spawn 7 trailer preview';
-   if(!show)film.pause();
- }
- toggle.addEventListener('click',e=>{e.preventDefault();const show=film.hidden;showFilm(show);if(show){film.muted=false;film.play().catch(()=>{});}});
- // Do not start a 100 MB movie until a viewer chooses the trailer.
- film.addEventListener('play',()=>document.querySelector('#tv-player')?.pause());
+ const film=document.querySelector('#tour'), poster=document.querySelector('#tour-toggle');
+ const close=document.querySelector('#tour-close'), label=document.querySelector('#media-label');
+ if(!film||!poster||!close||!label)return;
+ poster.setAttribute('role','button');
+ poster.setAttribute('aria-controls','tour');
+ poster.addEventListener('keydown',e=>{if(e.key===' '){e.preventDefault();poster.click()}});
+ poster.addEventListener('click',e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   poster.hidden=true; film.hidden=false; close.hidden=false;
+   label.textContent='Spawn 7 gameplay trailer';
+   if(!film.getAttribute('src'))film.src=poster.href;
+   film.play().catch(()=>{});
+   film.focus({preventScroll:true});
+ });
+ close.addEventListener('click',()=>{
+   film.pause(); film.hidden=true; close.hidden=true; poster.hidden=false;
+   label.textContent='Spawn 7 trailer preview';
+   poster.focus({preventScroll:true});
+ });
+ // Never run competing soundtracks on the same page.
+ const lesson=document.querySelector('#tv-player');
+ film.addEventListener('play',()=>lesson?.pause());
+ lesson?.addEventListener('play',()=>film.pause());
 })();

@@ -6,10 +6,10 @@
 <meta name="description" content="Spawn Garage for Spawn 7: discover, import, customize and drive cars. Explore the shared car library, Pi’s Car Physics, Spawn Radio, and 20 narrated Garage TV lessons.">
 <title>Spawn Garage — Spawn 7</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=spawn7">
-<link rel="stylesheet" href="garage-tv.css?v=spawn7">
-<script src="garage.js?v=spawn7" defer></script>
-<script src="garage-tv.js?v=spawn7-workshop" defer></script>
+<link rel="stylesheet" href="styles.css?v=spawn7-trailer">
+<link rel="stylesheet" href="garage-tv.css?v=spawn7-television">
+<script src="garage.js?v=spawn7-trailer" defer></script>
+<script src="garage-tv.js?v=spawn7-television" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,42 +29,50 @@
   </div>
   <figure class="hero-media">
    <div class="media-frame">
-    <img class="cover" src="assets/spawn7-poster.jpg" width="1600" height="900" alt="Spawn Garage gameplay trailer preview">
-    <video class="tour" id="tour" src="https://spawnfile.io/dev/magic-assets/v5/values/da4ee61f5072f0df9a236a578dc39d7f321c1a2dbcfa86c58d1dddaa8d9a4672.mp4" poster="assets/spawn7-poster.jpg" preload="none" playsinline muted controls hidden aria-label="Spawn Garage Spawn 7 gameplay trailer"></video>
+    <a class="trailer-poster" id="tour-toggle" href="https://spawnfile.io/dev/magic-assets/v5/values/da4ee61f5072f0df9a236a578dc39d7f321c1a2dbcfa86c58d1dddaa8d9a4672.mp4" aria-label="Play the Spawn Garage trailer">
+     <img class="cover" src="assets/spawn7-poster.jpg" width="1600" height="900" alt="">
+     <span class="trailer-play" aria-hidden="true"><i></i><span>Play trailer</span></span>
+    </a>
+    <video class="tour" id="tour" poster="assets/spawn7-poster.jpg" preload="none" playsinline controls hidden aria-label="Spawn Garage Spawn 7 gameplay trailer"></video>
     <span class="registration left" aria-hidden="true"></span><span class="registration right" aria-hidden="true"></span>
     <span class="plate" aria-hidden="true">SPAWN 7<small>OFFICIAL TRAILER</small></span>
    </div>
-   <figcaption><span id="media-label">Spawn 7 trailer preview</span><a id="tour-toggle" href="https://spawnfile.io/dev/magic-assets/v5/values/da4ee61f5072f0df9a236a578dc39d7f321c1a2dbcfa86c58d1dddaa8d9a4672.mp4">Watch the trailer</a></figcaption>
+   <figcaption><span id="media-label">Spawn 7 trailer preview</span><button type="button" class="trailer-close" id="tour-close" hidden>Back to preview</button></figcaption>
   </figure>
  </section>
  <section class="tv-section" id="garage-tv" aria-labelledby="tv-heading">
-  <div class="shell">
-   <div class="tv-header">
-    <div><p class="tv-kicker"><span aria-hidden="true">▰ ▰ ▰</span> WORKSHOP / VIDEO GUIDE</p><h2 id="tv-heading"><span class="tv-stripes" aria-hidden="true"><i></i><i></i><i></i></span>Garage TV</h2><p>Pick a question and watch how it works in Spawn Garage.</p></div>
-    <div class="tv-count"><b>20</b><span>NARRATED LESSONS<br>04 TOPICS</span></div>
-   </div>
-   <div class="tv-console" id="tv-console" data-category="first">
-    <div class="tv-topbar"><span class="tv-channel" id="tv-channel">01 / FIRST VISIT</span><span class="tv-indicator"><i></i> ON DEMAND</span></div>
-    <div class="tv-layout">
-     <div class="tv-now">
-      <div class="tv-player-frame"><video id="tv-player" controls playsinline preload="metadata" poster="assets/lessons/01.jpg" aria-label="What is Spawn Garage?" crossorigin="anonymous"><source src="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4" type="video/mp4"></video></div>
-      <div class="tv-now-info">
-       <div><p class="tv-meta" id="tv-meta">01 / First visit · 0:42</p><h3 id="tv-title">What is Spawn Garage?</h3></div>
-       <a class="tv-open" id="tv-open" href="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4" target="_blank" rel="noopener">Open video ↗</a>
+  <div class="shell tv-room">
+   <div class="tv-room-heading"><p class="tv-kicker">SPAWN GARAGE / VIDEO WORKSHOP</p><p>Twenty narrated guides, right here on Garage TV.</p></div>
+   <div class="tv-console" id="tv-console" data-category="first" data-mode="menu">
+    <div class="tv-housing">
+     <div class="tv-screen">
+      <div class="tv-menu" id="tv-menu">
+       <header class="tv-topbar">
+        <h2 id="tv-heading"><span class="tv-stripes" aria-hidden="true"><i></i><i></i><i></i></span>Garage TV</h2>
+        <span class="tv-count">20 / VIDEO GUIDE</span>
+        <button type="button" class="tv-search-toggle" id="tv-search-toggle" aria-expanded="false" aria-controls="tv-search-panel"><span aria-hidden="true">⌕</span> Search</button>
+       </header>
+       <nav class="tv-categories" aria-label="Garage TV topics" id="tv-categories"></nav>
+       <div class="tv-search-panel" id="tv-search-panel" hidden>
+        <label class="tv-search-label" for="tv-search">Find a lesson</label>
+        <div class="tv-search-box"><input id="tv-search" type="search" placeholder="Search questions, doors, handling…" autocomplete="off"><button id="tv-clear" type="button" aria-label="Clear search" hidden>×</button></div>
+       </div>
+       <div id="tv-results" class="tv-results" aria-label="Garage TV lessons"></div>
+       <noscript><p>Enable JavaScript to browse all lessons, or <a href="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4">watch the first lesson directly</a>.</p></noscript>
       </div>
-      <div class="tv-actions"><a class="tv-destination" id="tv-destination" href="https://www.spawn.co/@theflying314/spawn-garage">Play Spawn Garage ↗</a><button id="tv-share" type="button">Copy lesson link</button><span id="tv-status" role="status"></span></div>
-      <p class="tv-caption-status" id="tv-caption-status"></p>
-      <p class="tv-error" id="tv-error" role="alert" hidden>Video could not load here. Try Open video.</p>
+      <div class="tv-watch" id="tv-watch" hidden>
+       <div class="tv-player-frame"><video id="tv-player" controls playsinline preload="none" aria-label="Garage TV lesson" crossorigin="anonymous"></video><button class="tv-play-overlay" id="tv-play" type="button" aria-label="Play selected lesson"><span aria-hidden="true">▶</span> Play lesson</button></div>
+       <p class="tv-error" id="tv-error" role="alert" hidden>Video could not load here. Try Open video below.</p>
+      </div>
      </div>
-     <div class="tv-guide">
-      <label class="tv-search-label" for="tv-search">FIND A LESSON</label>
-      <div class="tv-search-box"><input id="tv-search" type="search" placeholder="Search questions, doors, handling…" autocomplete="off"><button id="tv-clear" type="button" aria-label="Clear search" hidden>×</button></div>
-      <nav class="tv-categories" aria-label="Garage TV topics" id="tv-categories"></nav>
-      <div id="tv-results" class="tv-results" aria-label="Garage TV lessons"></div>
-      <noscript><p>Enable JavaScript to browse all lessons. The first lesson and its direct video link remain available above.</p></noscript>
-     </div>
+     <div class="tv-bezel-bottom" aria-hidden="true"><span class="tv-speaker"></span><span class="tv-led"></span><span class="tv-speaker"></span></div>
     </div>
-    <div class="tv-footer"><span>GARAGE TV / SPAWN 7</span><span>SELECT A QUESTION · PLAY WHEN READY</span></div>
+    <div class="tv-remote" id="tv-remote" hidden>
+     <button class="tv-back" id="tv-back" type="button">← Browse lessons</button>
+     <div class="tv-now-info"><p class="tv-meta" id="tv-meta"></p><h3 id="tv-title"></h3></div>
+     <div class="tv-actions"><a class="tv-destination" id="tv-destination" href="https://www.spawn.co/@theflying314/spawn-garage">Play Spawn Garage ↗</a><button id="tv-share" type="button">Copy lesson link</button><a class="tv-open" id="tv-open" href="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4" target="_blank" rel="noopener">Open video ↗</a><span id="tv-status" role="status"></span></div>
+     <p class="tv-caption-status" id="tv-caption-status"></p>
+    </div>
    </div>
   </div>
  </section>

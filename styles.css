@@ -35,6 +35,14 @@ h1 em{color:var(--acid);font-style:normal;white-space:nowrap}
 .media-frame{aspect-ratio:1.68;position:relative;border:1px solid #909882;background:#151712 url('assets/spawn-garage-trailer-poster.jpg') center/cover;isolation:isolate;box-shadow:8px 8px 0 #30382b}
 .media-frame .cover,.media-frame .tour{object-fit:cover;width:100%;height:100%;display:block}
 .media-frame .tour{object-fit:contain;background:#080a07}
+.trailer-poster{display:block;position:absolute;inset:0;cursor:pointer}
+.trailer-poster:focus-visible{outline-offset:-4px}
+.trailer-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.7rem;padding:.7rem 1rem;background:#10160ef2;border:1px solid var(--acid);color:var(--chalk);font:800 .79rem/1.3 var(--base);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;box-shadow:0 6px 20px #0007}
+.trailer-play i{width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;border-left:11px solid var(--acid)}
+.trailer-poster:hover .trailer-play,.trailer-poster:focus-visible .trailer-play{background:var(--acid);color:var(--ink)}
+.trailer-poster:hover .trailer-play i,.trailer-poster:focus-visible .trailer-play i{border-left-color:var(--ink)}
+.trailer-close{border:0;padding:0;background:none;color:var(--chalk);cursor:pointer;text-decoration:underline;text-underline-offset:.28em;font:inherit;font-weight:850}
+.trailer-close:hover{color:var(--acid)}
 .media-frame::after{position:absolute;content:"";inset:.59rem;border:1px solid #d6e2b543;pointer-events:none}
 .registration{position:absolute;top:1.15rem;width:15px;height:15px;border-top:2px solid var(--acid);pointer-events:none}
 .registration.left{left:1.15rem;border-left:2px solid var(--acid)}
