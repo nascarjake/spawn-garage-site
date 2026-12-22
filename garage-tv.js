@@ -26,10 +26,10 @@ const groups=[
         "doors door paint livery dyno hood trunk customization paint studio change setup colors gauges"
       ],
       [
-        "Where do I find my car?",
-        "0:45",
-        "a531efc8dd0b4a792551b4a9a2f5d715ba97314427fb8f6dc60a4425fb7e041a",
-        "parking bay garage locate elevator locate car find"
+        "What do I do if there’s a problem?",
+        "1:07",
+        "21f7e882a76be7c899586246351a4652e62bb68b6b68d661488ad91211f3b7ef",
+        "workshop report reporting problem issue bug wheel wheels Mustang A04 flag existing reports help feedback"
       ],
       [
         "How do I drive it?",
@@ -210,9 +210,9 @@ function choose(lesson,{push=false,scroll=false,focus=false,initial=false}={}){
   video.pause();$('#tv-error').hidden=true;
   video.replaceChildren();
   if(captionFiles.has(lesson.id)){
-   const track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English (transcribed)';track.src='assets/captions/'+lesson.id+'.vtt';video.append(track);
+   const track=document.createElement('track');track.kind='captions';track.srclang='en';track.label='English (transcribed)';track.src='assets/captions/'+lesson.id+'.vtt'+(lesson.id==='04'?'?v=workshop':'');video.append(track);
   }
-  video.poster="assets/lessons/"+lesson.id+".jpg";video.src=lesson.url;video.load();
+  video.poster="assets/lessons/"+lesson.id+".jpg"+(lesson.id==='04'?'?v=workshop':'');video.src=lesson.url;video.load();
  }
  render();
  if(focus)results.querySelector('[aria-current=true]')?.focus({preventScroll:true});
