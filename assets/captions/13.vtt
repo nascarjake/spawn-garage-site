@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:04.230
+Yes, a car model you made
+yourself can drive too,
+
+00:00:04.420 --> 00:00:07.530
+and you don't need the
+Spawn Garage Library for it.
+
+00:00:07.700 --> 00:00:10.650
+Just install Pi’s Car
+Physics in your game.
+
+00:00:11.760 --> 00:00:15.550
+Place your car model upright
+on solid, flat ground.
+
+00:00:15.960 --> 00:00:19.400
+It should not be attached to
+another object, and it should not
+
+00:00:19.420 --> 00:00:21.850
+already have a different driving system.
+
+00:00:22.860 --> 00:00:27.230
+In God Mode, open Tools,
+then Pi’s Car Physics,
+
+00:00:27.340 --> 00:00:29.010
+and choose Fit Body.
+
+00:00:29.700 --> 00:00:31.770
+Pick a donor profile.
+
+00:00:32.360 --> 00:00:36.790
+That is a real car with a similar weight
+and the same drivetrain as yours,
+
+00:00:37.060 --> 00:00:39.250
+for example rear-wheel drive.
+
+00:00:40.240 --> 00:00:44.080
+Set the wheelbase, the track
+width and the direction that the
+
+00:00:44.100 --> 00:00:45.730
+nose of your car points.
+
+00:00:46.800 --> 00:00:50.730
+Then choose Pick Body in
+World and click your car.
+
+00:00:50.980 --> 00:00:56.050
+Drive it to test the fit and when you
+are happy with it, ask Savi to keep it.

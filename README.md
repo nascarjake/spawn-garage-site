@@ -1,13 +1,9 @@
-# Spawn Garage: Pit Access
-
-Official public landing page for the free Spawn community project. It contains only the site and media, not the importer, car models, or account data.
+# Spawn Garage — Spawn 7
+Official landing page and Garage TV companion for Spawn Garage by Goose Games.
 
 - Public link: https://garage.goosegames.dev/
 - GitHub Pages origin: https://nascarjake.github.io/spawn-garage-site/
+- Game: https://www.spawn.co/@theflying314/spawn-garage
 - Local preview: `python3 -m http.server 8000` in this directory.
 
-GitHub Pages deploys from `main` at the repository root. Keep `.nojekyll` and relative asset URLs.
-
-## Update the trailer
-
-Update the MP4 and matching poster together. The trailer starts muted on page load, except for reduced-motion or data-saving visitors. The original audio is available through the player controls. The separate cover is an illustration, not gameplay; the import panel is an actual game screenshot.
+GitHub Pages deploys from `main` at the repository root. Keep `.nojekyll` and relative local URLs. The hero trailer uses the same immutable MP4 URL as GooseGames' Spawn Garage catalog entry; it is click-to-play rather than preloading a large file. Garage TV uses 20 original narrated MP4s from the supplied lesson list. One selected movie at a time. Lesson links use `#garage-tv-01` through `#garage-tv-20`. All 20 English WebVTT tracks (242 cues) were generated from the actual supplied MP4 narration, then text-checked and corrected against the pictured product terminology and verified for non-overlapping timings. A complete listening review has not been performed. Keep captions optional and accurately labeled; do not invent captions or substitute music.

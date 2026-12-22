@@ -1,0 +1,48 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:04.700
+Pi’s Car Physics is the driving
+simulation behind every car
+
+00:00:04.720 --> 00:00:06.790
+you can drive in Spawn Garage.
+
+00:00:08.100 --> 00:00:10.390
+Watch the front of the car as it brakes.
+
+00:00:10.860 --> 00:00:14.560
+The weight moves forward so
+the front springs compress and
+
+00:00:14.580 --> 00:00:16.710
+the nose dips toward the road.
+
+00:00:17.800 --> 00:00:21.430
+In a corner, each tire
+has only so much grip.
+
+00:00:21.700 --> 00:00:25.620
+If you brake hard while you turn,
+the tires must share that
+
+00:00:25.640 --> 00:00:30.760
+grip and the car can slide
+wide. The mod simulates all
+
+00:00:30.780 --> 00:00:36.030
+four wheels separately, each with
+its own suspension, load, and grip.
+
+00:00:37.100 --> 00:00:39.570
+When a car comes from the garage library,
+
+00:00:39.940 --> 00:00:44.030
+Pi’s Car Physics uses that
+car's own Assetto Corsa data,
+
+00:00:44.300 --> 00:00:47.770
+including its engine,
+its gearbox, and its tires.
+
+00:00:48.220 --> 00:00:50.930
+That is why every car drives differently.

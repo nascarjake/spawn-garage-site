@@ -3,96 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Import, edit, paint, and save Assetto Corsa cars in Spawn Garage. Add them to your own Spawn game with the free Spawn Garage Library mod.">
-<title>Spawn Garage — The floor is yours</title>
+<meta name="description" content="Spawn Garage for Spawn 7: discover, import, customize and drive cars. Explore the shared car library, Pi’s Car Physics, Spawn Radio, and 20 narrated Garage TV lessons.">
+<title>Spawn Garage — Spawn 7</title>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=garage-workflow">
-<script src="garage.js?v=garage-workflow" defer></script>
+<link rel="stylesheet" href="styles.css?v=spawn7">
+<link rel="stylesheet" href="garage-tv.css?v=spawn7">
+<script src="garage.js?v=spawn7" defer></script>
+<script src="garage-tv.js?v=spawn7" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top shell">
  <a class="brand" href="#main"><b class="signet" aria-hidden="true">SG</b><span>SPAWN<br>GARAGE</span></a>
- <span class="edition">BUILT BY GOOSE GAMES</span>
+ <nav class="site-nav" aria-label="Main navigation"><a href="#garage-tv">Garage TV</a><a href="#mods">Mods</a><a href="#import-steps">Import</a></nav>
  <a class="button mini" href="https://www.spawn.co/@theflying314/spawn-garage">Open in Spawn</a>
 </header>
 <main id="main">
  <section class="hero shell" aria-labelledby="hero-title">
   <div class="intro">
-   <p class="serial"><i aria-hidden="true"></i> COMMUNITY GARAGE</p>
-   <h1 id="hero-title">Assetto Corsa<br>cars. <em>In Spawn.</em></h1>
-   <p class="lead">Import, edit, paint, and save cars in the Spawn Garage world. Then bring them into your own game with the free Spawn Garage Library mod.</p>
-   <div class="intro-actions"><a class="button" href="https://www.spawn.co/@theflying314/spawn-garage">Open Spawn Garage</a><a class="text-link" href="#choose">See how it works</a></div>
+   <p class="serial"><i aria-hidden="true"></i> SPAWN 7 / COMMUNITY GARAGE</p>
+   <h1 id="hero-title">Your garage.<br><em>Your drive.</em></h1>
+   <p class="lead">Pick a car, take it to the airfield, or make it your own. Discover and import Assetto Corsa cars, customize them in GarageOS, and bring your favorite cars into any Spawn 7 world.</p>
+   <div class="intro-actions"><a class="button" href="https://www.spawn.co/@theflying314/spawn-garage">Play Spawn Garage</a><a class="text-link" href="#garage-tv">Watch Garage TV ↓</a></div>
+   <p class="hero-note">Free in your browser · Spawn 7 · by Goose Games</p>
   </div>
   <figure class="hero-media">
    <div class="media-frame">
-    <img class="cover" src="assets/garage-cover.jpg" width="1600" height="900" alt="Illustrated ivory race car in a dark garage">
-    <video class="tour" id="tour" src="assets/spawn-garage-trailer.mp4" poster="assets/spawn-garage-trailer-poster.jpg" preload="none" playsinline muted controls hidden aria-label="Spawn Garage gameplay trailer"></video>
+    <img class="cover" src="assets/spawn7-poster.jpg" width="1600" height="900" alt="Spawn Garage gameplay trailer preview">
+    <video class="tour" id="tour" src="https://spawnfile.io/dev/magic-assets/v5/values/da4ee61f5072f0df9a236a578dc39d7f321c1a2dbcfa86c58d1dddaa8d9a4672.mp4" poster="assets/spawn7-poster.jpg" preload="none" playsinline muted controls hidden aria-label="Spawn Garage Spawn 7 gameplay trailer"></video>
     <span class="registration left" aria-hidden="true"></span><span class="registration right" aria-hidden="true"></span>
-    <span class="plate" aria-hidden="true">PIT ACCESS<small>SPAWN GARAGE</small></span>
+    <span class="plate" aria-hidden="true">SPAWN 7<small>OFFICIAL TRAILER</small></span>
    </div>
-   <figcaption><span id="media-label">Cover illustration</span><a id="tour-toggle" href="assets/spawn-garage-trailer.mp4">Watch the trailer</a></figcaption>
+   <figcaption><span id="media-label">Spawn 7 trailer preview</span><a id="tour-toggle" href="https://spawnfile.io/dev/magic-assets/v5/values/da4ee61f5072f0df9a236a578dc39d7f321c1a2dbcfa86c58d1dddaa8d9a4672.mp4">Watch the trailer</a></figcaption>
   </figure>
  </section>
- <section class="bays shell" id="choose" aria-labelledby="choose-title">
-  <span id="process" aria-hidden="true"></span>
-  <div class="bays-heading"><h2 id="choose-title">From Garage to your game.</h2><p>Two tools. One free workflow.</p></div>
-  <ol class="garage-workflow">
-   <li>
-    <p class="panel-code">01 / IN THE SPAWN GARAGE WORLD</p>
-    <h3>Import, edit, paint, and save.</h3>
-    <p>Import a compatible Assetto Corsa car in Spawn Garage. Edit its look, give it a paint job in the Paint Studio, then save it to the shared library.</p>
-   </li>
-   <li>
-    <p class="panel-code">02 / IN YOUR OWN SPAWN GAME</p>
-    <h3>Add the free Library mod.</h3>
-    <p>Open your own Spawn game and add the <strong>Spawn Garage Library</strong> mod. Browse the shared library and select the cars you want to import. Every car comes with Assetto Corsa-style physics and is ready to drive.</p>
-   </li>
-  </ol>
-  <div class="bay-interactive">
-   <div class="bay-tabs" aria-label="Ways to use Spawn Garage">
-    <a class="bay-tab" id="tab-library" href="#library"><span class="bay-code" aria-hidden="true">A</span><span><strong>Use a car</strong><small>Shared library</small></span><span class="indicator" aria-hidden="true"></span></a>
-    <a class="bay-tab" id="tab-guide" href="#guide"><span class="bay-code" aria-hidden="true">B</span><span><strong>Bring a car</strong><small>Garage importer</small></span><span class="indicator" aria-hidden="true"></span></a>
+ <section class="tv-section" id="garage-tv" aria-labelledby="tv-heading">
+  <div class="shell">
+   <div class="tv-header">
+    <div><p class="tv-kicker"><span aria-hidden="true">▰ ▰ ▰</span> WORKSHOP / VIDEO GUIDE</p><h2 id="tv-heading"><span class="tv-stripes" aria-hidden="true"><i></i><i></i><i></i></span>Garage TV</h2><p>Pick a question and watch how it works in Spawn Garage.</p></div>
+    <div class="tv-count"><b>20</b><span>NARRATED LESSONS<br>04 TOPICS</span></div>
    </div>
-   <div class="bay-panels">
-    <section class="bay-panel" id="library">
-     <p class="panel-code">BAY A / SHARED LIBRARY</p>
-     <h3>Already in the garage?</h3>
-     <p>You don’t have to import a mod yourself. Browse cars the community has already saved, try them in Spawn Garage, or select them from the Library mod in your own game.</p>
-     <a class="button mini" href="https://www.spawn.co/@theflying314/spawn-garage">Explore in Spawn</a>
-    </section>
-    <section class="bay-panel" id="guide">
-     <p class="panel-code">BAY B / GARAGE IMPORTER</p>
-     <h3>Don’t see your car?</h3>
-     <p>Find a compatible Assetto Corsa mod you have permission to share. Paste its <strong>ModsLocker file-page URL</strong> into Spawn Garage. Once it parks, edit and paint it, then save it so it can be selected from the shared library.</p>
-     <a class="button mini" href="#import-steps">Get an import link</a>
-    </section>
+   <div class="tv-console" id="tv-console" data-category="first">
+    <div class="tv-topbar"><span class="tv-channel" id="tv-channel">01 / FIRST VISIT</span><span class="tv-indicator"><i></i> ON DEMAND</span></div>
+    <div class="tv-layout">
+     <div class="tv-now">
+      <div class="tv-player-frame"><video id="tv-player" controls playsinline preload="metadata" poster="assets/lessons/01.jpg" aria-label="What is Spawn Garage?" crossorigin="anonymous"><source src="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4" type="video/mp4"></video></div>
+      <div class="tv-now-info">
+       <div><p class="tv-meta" id="tv-meta">01 / First visit · 0:42</p><h3 id="tv-title">What is Spawn Garage?</h3></div>
+       <a class="tv-open" id="tv-open" href="https://www.spawn.co/cdn/value.6fa6dc5f18b699bb4b431b297cfa1a0147d4317beef411d4aedfd979fe51d70b.mp4" target="_blank" rel="noopener">Open video ↗</a>
+      </div>
+      <div class="tv-actions"><a class="tv-destination" id="tv-destination" href="https://www.spawn.co/@theflying314/spawn-garage">Play Spawn Garage ↗</a><button id="tv-share" type="button">Copy lesson link</button><span id="tv-status" role="status"></span></div>
+      <p class="tv-caption-status" id="tv-caption-status"></p>
+      <p class="tv-error" id="tv-error" role="alert" hidden>Video could not load here. Try Open video.</p>
+     </div>
+     <div class="tv-guide">
+      <label class="tv-search-label" for="tv-search">FIND A LESSON</label>
+      <div class="tv-search-box"><input id="tv-search" type="search" placeholder="Search questions, doors, handling…" autocomplete="off"><button id="tv-clear" type="button" aria-label="Clear search" hidden>×</button></div>
+      <nav class="tv-categories" aria-label="Garage TV topics" id="tv-categories"></nav>
+      <div id="tv-results" class="tv-results" aria-label="Garage TV lessons"></div>
+      <noscript><p>Enable JavaScript to browse all lessons. The first lesson and its direct video link remain available above.</p></noscript>
+     </div>
+    </div>
+    <div class="tv-footer"><span>GARAGE TV / SPAWN 7</span><span>SELECT A QUESTION · PLAY WHEN READY</span></div>
    </div>
   </div>
  </section>
+ <section class="bays shell" id="choose" aria-labelledby="choose-title">
+  <span id="process" aria-hidden="true"></span>
+  <div class="bays-heading"><h2 id="choose-title">From Garage to your game.</h2><p>One shared collection. Your choice of how to use it.</p></div>
+  <ol class="garage-workflow">
+   <li><p class="panel-code">01 / IN THE SPAWN GARAGE WORLD</p><h3>Find, import, customize, drive.</h3><p>Browse the collection, import a compatible car you have permission to share, edit its look in GarageOS and Paint Studio, and take it for a drive. Save to the shared library for other builders.</p></li>
+   <li><p class="panel-code">02 / IN YOUR OWN SPAWN 7 GAME</p><h3>Build with the three mods.</h3><p>Place models with Spawn Garage. Add Pi’s Car Physics if you want them to drive. Bring the station dial and your own playlists to the experience with Spawn Radio.</p></li>
+  </ol>
+  <div class="bays-heading" id="mods"><h2>Tools for creators.</h2><p>Built for Spawn 7</p></div>
+  <div class="mod-grid">
+   <article class="mod-card mod-garage" id="library"><img src="assets/mod-garage.webp" alt="Spawn Garage mod gallery" loading="lazy"><div><p class="panel-code">01 / SHARED CAR COLLECTION</p><h3>Spawn Garage</h3><p>Browse the shared library, preview paint and versions, and place the cars you choose. Model-only cars are perfect for displays and sets. Save placements to your map.</p><a class="button mini" href="https://www.spawn.co/mods/spawn-garage-cars">View mod ↗</a><a class="text-link" href="#garage-tv-06">Watch the guide</a></div></article>
+   <article class="mod-card mod-physics"><img src="assets/mod-physics.webp" alt="Pi’s Car Physics mod gallery" loading="lazy"><div><p class="panel-code">02 / DRIVING SIMULATION</p><h3>Pi’s Car Physics</h3><p>Turn a library car or your own model into a drivable vehicle. Fit a body, tune the suspension, power and tyre pressures, and choose Simulation, Arcade or Drift.</p><a class="button mini" href="https://www.spawn.co/mods/pis-car-physics">View mod ↗</a><a class="text-link" href="#garage-tv-11">Watch the guide</a></div></article>
+   <article class="mod-card mod-radio"><img src="assets/mod-radio.webp" alt="Spawn Radio mod gallery" loading="lazy"><div><p class="panel-code">03 / MUSIC ACROSS WORLDS</p><h3>Spawn Radio</h3><p>Tune into shared stations mid-song, listen on demand, or build a local playlist. Pick a player face for your game, and submit music you have permission to share.</p><a class="button mini" href="https://www.spawn.co/mods/spawn-radio-fm">View mod ↗</a><a class="text-link" href="#garage-tv-16">Watch the guide</a></div></article>
+  </div>
+  <div class="legacy-note"><strong>Using Spawn 6?</strong> The legacy game and mod are separate. <a href="https://www.spawn.co/mods/garage-library">View Spawn Garage Legacy</a>.</div>
+ </section>
  <section class="workbench" id="import-steps">
+  <span id="guide" aria-hidden="true"></span>
   <div class="shell runbook">
    <div class="runbook-copy">
-    <p class="serial"><i aria-hidden="true"></i> IMPORT GUIDE</p>
+    <p class="serial"><i aria-hidden="true"></i> IMPORT GUIDE / SPAWN 7</p>
     <h2>From mod<br>to parking bay.</h2>
-    <ol>
-     <li><strong>Find a car.</strong> Browse <a href="https://www.assettoworld.com/">Assetto World</a>. Open the car’s download options and choose its ModsLocker mirror if available.</li>
-     <li><strong>Copy the page URL.</strong> Use the ModsLocker page for that specific ZIP or 7z car archive, not the catalog link or the downloaded file.</li>
-     <li><strong>Paste it in Spawn Garage.</strong> Open the import panel, choose Medium to start, and watch for the parking bay assignment.</li>
-     <li><strong>Make it yours and save.</strong> Edit the car and try the Paint Studio, then save it to the shared library. In your own game, add the free Spawn Garage Library mod and select the car to bring it in.</li>
-    </ol>
-    <div class="runbook-links"><a class="button" href="https://www.spawn.co/@theflying314/spawn-garage">Open the Garage</a><a class="text-link" id="example-url" href="https://modslocker.com/asw/asw-porsche-911-gt2-rs-nords-trackday-spec-7z">See an example file page</a><button type="button" class="copy-example" id="copy-example" hidden>Copy example URL</button><span id="copy-status" role="status"></span></div>
+    <ol><li><strong>Find a car.</strong> Open GarageOS → Find a car to browse the Assetto World catalog. Use Not in garage to hide existing library cars, or With links to filter the available downloads. Respect the original creator’s permissions.</li><li><strong>Review the download.</strong> Choose a car with a download link, or use Check file to review one that needs a link. Already have a public archive URL? Choose Use my own link.</li><li><strong>Import in GarageOS.</strong> Open Import in the Spawn Garage world, review the source and detail budget, then start the conversion.</li><li><strong>Make it yours.</strong> Customize your car and save it to the shared library. Back in your own game, refresh the Spawn Garage mod’s library and choose the version you want.</li></ol>
+    <div class="runbook-links"><a class="button" href="#garage-tv-02">Watch the import lesson</a><a class="text-link" href="https://www.spawn.co/@theflying314/spawn-garage">Open the Garage</a></div>
    </div>
-   <figure class="receipt">
-    <div class="receipt-top"><b>IMPORT DESK</b><span>FROM THE GAME</span></div>
-    <img src="assets/import-panel.webp" width="1060" height="534" loading="lazy" alt="Spawn Garage’s actual car import panel with a ModsLocker URL and Medium detail selected">
-    <figcaption>Compatible mods only. Some models exceed size or geometry limits, and protected files won’t import.</figcaption>
-   </figure>
+   <figure class="receipt"><div class="receipt-top"><b>SPAWN 7 / THE GARAGE</b><span>GAMEPLAY</span></div><img src="assets/import-spawn7.jpg" width="1600" height="900" loading="lazy" alt="The Spawn 7 Find a car interface showing car search, Not in garage and With links filters, and Use my own link"><figcaption>The new GarageOS car finder, as shown in Garage TV’s browsing and importing lesson.</figcaption></figure>
   </div>
  </section>
  <footer class="shell footer" id="sources">
   <div><b>SPAWN GARAGE</b><small>Free community project by Goose Games. Not affiliated with Kunos Simulazioni.</small></div>
-  <nav aria-label="Mod directories"><a href="https://www.assettoworld.com/">Assetto World</a><a href="https://www.overtake.gg/downloads/categories/ac-cars.6/">OverTake</a></nav>
+  <nav aria-label="Game and mod destinations"><a href="https://www.spawn.co/@theflying314/spawn-garage">Play</a><a href="#garage-tv">Garage TV</a><a href="#mods">Mods</a><a href="https://www.assettoworld.com/">Assetto World</a></nav>
  </footer>
 </main>
 </body>
